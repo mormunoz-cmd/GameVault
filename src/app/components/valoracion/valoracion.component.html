@@ -1,0 +1,9 @@
+<div class="valoracion-contenedor">
+  <ion-icon
+    *ngFor="let estrella of estrellas"
+    [name]="estrella <= puntuacion ? 'star' : 'star-outline'"
+    [color]="estrella <= puntuacion ? 'warning' : 'medium'"
+    (click)="seleccionar(estrella, $event)"
+  ></ion-icon>
+  <span class="valoracion-texto">{{ puntuacion }}/5</span>
+</div>

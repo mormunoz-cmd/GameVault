@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular/lazy';
 import { DetallePageRoutingModule } from './detalle-routing.module';
 
 import { DetallePage } from './detalle.page';
+import { SharedComponentsModule } from '../components/shared-components.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    DetallePageRoutingModule
+    DetallePageRoutingModule,
+    SharedComponentsModule,
   ],
   declarations: [DetallePage]
 })

@@ -1,13 +1,7 @@
-<ion-header [translucent]="true">
-  <ion-toolbar color="primary">
-    <ion-title>GameVault - Catálogo</ion-title>
-    <ion-buttons slot="end">
-      <ion-button routerLink="/perfil">
-        Perfil
-      </ion-button>
-    </ion-buttons>
-  </ion-toolbar>
-</ion-header>
+<app-cabecera
+  titulo="GameVault - Catálogo"
+  [mostrarPerfil]="true"
+></app-cabecera>
 
 <ion-content [fullscreen]="true" class="ion-padding">
   <div class="ion-margin-bottom">
@@ -15,22 +9,12 @@
     <p>Explora los títulos disponibles en la bóveda:</p>
   </div>
 
-  <ion-card *ngFor="let juego of juegos" (click)="verDetalle(juego)">
-    <!-- Etiqueta para mostrar la imagen correspondiente a cada juego -->
-    <ion-img [src]="juego.imagen" alt="{{ juego.titulo }}"></ion-img>
-
-    <ion-card-header>
-      <ion-card-title>{{ juego.titulo }}</ion-card-title>
-      <ion-card-subtitle>{{ juego.plataforma }}</ion-card-subtitle>
-    </ion-card-header>
-
-    <ion-card-content>
-      <p>{{ juego.descripcion }}</p>
-      <ion-button expand="block" fill="outline" color="primary" class="ion-margin-top">
-        Ver Detalles
-      </ion-button>
-    </ion-card-content>
-  </ion-card>
+  <div #tarjetaItem *ngFor="let juego of juegos">
+    <app-tarjeta-juego
+      [juego]="juego"
+      (verDetalle)="verDetalle($event)"
+    ></app-tarjeta-juego>
+  </div>
 
   <div class="ion-margin-top">
     <ion-button expand="block" color="secondary" routerLink="/perfil">

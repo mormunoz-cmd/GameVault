@@ -7,13 +7,15 @@ import { IonicModule } from '@ionic/angular/lazy';
 import { CatalogoPageRoutingModule } from './catalogo-routing.module';
 
 import { CatalogoPage } from './catalogo.page';
+import { SharedComponentsModule } from '../components/shared-components.module';
 
 @NgModule({
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
-    CatalogoPageRoutingModule
+    CatalogoPageRoutingModule,
+    SharedComponentsModule,
   ],
   declarations: [CatalogoPage]
 })

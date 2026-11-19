@@ -1,0 +1,29 @@
+<ion-card *ngIf="juego" (click)="onSeleccionar()">
+  <ion-img
+    [src]="juego.imagen || imagenFallback"
+    [alt]="juego.titulo"
+    (ionError)="onErrorImagen($event)"
+  ></ion-img>
+
+  <ion-card-header>
+    <ion-card-title>{{ juego.titulo }}</ion-card-title>
+    <ion-card-subtitle>{{ juego.plataforma }}</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    <p>{{ juego.descripcion }}</p>
+
+    <div class="ion-margin-top">
+      <app-valoracion [puntuacion]="juego.valoracion || 5"></app-valoracion>
+    </div>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      color="primary"
+      class="ion-margin-top"
+    >
+      Ver Detalles
+    </ion-button>
+  </ion-card-content>
+</ion-card>
