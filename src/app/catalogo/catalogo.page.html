@@ -16,6 +16,9 @@
   </div>
 
   <ion-card *ngFor="let juego of juegos" (click)="verDetalle(juego)">
+    <!-- Etiqueta para mostrar la imagen correspondiente a cada juego -->
+    <ion-img [src]="juego.imagen" alt="{{ juego.titulo }}"></ion-img>
+
     <ion-card-header>
       <ion-card-title>{{ juego.titulo }}</ion-card-title>
       <ion-card-subtitle>{{ juego.plataforma }}</ion-card-subtitle>
@@ -29,7 +32,6 @@
     </ion-card-content>
   </ion-card>
 
-  
   <div class="ion-margin-top">
     <ion-button expand="block" color="secondary" routerLink="/perfil">
       Ver Mi Perfil Gamer

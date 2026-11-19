@@ -11,7 +11,6 @@ export class DetallePage implements OnInit {
   juego: any;
 
   constructor(private router: Router) {
-  
     const navigation = this.router.getCurrentNavigation();
     if (navigation?.extras.state) {
       this.juego = navigation.extras.state['juegoSeleccionado'];
@@ -19,7 +18,6 @@ export class DetallePage implements OnInit {
   }
 
   ngOnInit() {
-    
     if (!this.juego) {
       this.juego = {
         titulo: 'Juego no seleccionado',
@@ -27,5 +25,9 @@ export class DetallePage implements OnInit {
         descripcion: 'No se recibieron los datos del juego.'
       };
     }
+  }
+
+  volverAlPerfil() {
+    this.router.navigate(['/home']);
   }
 }

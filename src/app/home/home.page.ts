@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { AlertController } from '@ionic/angular';
+import { Router } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-home',
@@ -9,35 +9,38 @@ import { AlertController } from '@ionic/angular';
   standalone: false,
 })
 export class HomePage implements OnInit {
-  usuarioRecibido: string = '';
-  nombre: string = '';
-  apellido: string = '';
-  nivelEducacion: string = '';
-  fechaNacimiento: string = '';
+  segmentoSeleccionado: string = 'datos';
+  usuario: string = '';
 
-  constructor(private activatedRoute: ActivatedRoute, private router: Router, private alertController: AlertController) {
-    this.activatedRoute.queryParams.subscribe(params => {
-      if (this.router.getCurrentNavigation()?.extras.state) {
-        this.usuarioRecibido = this.router.getCurrentNavigation()?.extras.state?.['user'];
-      }
-    });
+  constructor(
+    private router: Router,
+    private authService: AuthService
+  ) {}
+
+  ngOnInit() {
+    const stateUser =
+      this.router.getCurrentNavigation()?.extras?.state?.['user'] ??
+      window.history.state?.user;
+
+    const usuarioGuardado = this.authService.obtenerUsuario();
+
+    if (stateUser && String(stateUser).trim()) {
+      const limpio = String(stateUser).trim();
+      this.authService.iniciarSesion(limpio);
+      this.usuario = limpio;
+    } else if (usuarioGuardado) {
+      this.usuario = usuarioGuardado;
+    }
   }
 
-  ngOnInit() {}
-
-  limpiarCampos() {
-    this.nombre = '';
-    this.apellido = '';
-    this.nivelEducacion = '';
-    this.fechaNacimiento = '';
+  segmentChanged(event: any) {
+    if (event?.detail?.value) {
+      this.segmentoSeleccionado = event.detail.value;
+    }
   }
 
-  async mostrarInformacion() {
-    const alert = await this.alertController.create({
-      header: 'Usuario',
-      message: `Su nombre es ${this.nombre} ${this.apellido}`,
-      buttons: ['Yes']
-    });
-    await alert.present();
+  cerrarSesion() {
+    this.authService.cerrarSesion();
+    this.router.navigate(['/login']);
   }
 }

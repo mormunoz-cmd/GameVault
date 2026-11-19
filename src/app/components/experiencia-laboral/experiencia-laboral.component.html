@@ -1,0 +1,28 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Registro de Experiencia Laboral</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-item>
+      <ion-input label="Empresa" labelPlacement="stacked" [(ngModel)]="empresa" placeholder="Ej: Tech Corp"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Año de Inicio" labelPlacement="stacked" type="number" [(ngModel)]="anioInicio" placeholder="Ej: 2022"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-checkbox [(ngModel)]="trabajaActualment">¿Trabajas actualmente aquí?</ion-checkbox>
+    </ion-item>
+
+    <ion-item *ngIf="!trabajaActualment">
+      <ion-input label="Año de Término" labelPlacement="stacked" type="number" [(ngModel)]="anioTermino" placeholder="Ej: 2024"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Cargo" labelPlacement="stacked" [(ngModel)]="cargo" placeholder="Ej: Desarrollador Junior"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="ion-margin-top" (click)="guardarExperiencia()">Guardar Experiencia</ion-button>
+  </ion-card-content>
+</ion-card>

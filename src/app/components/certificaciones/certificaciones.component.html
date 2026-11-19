@@ -1,0 +1,24 @@
+<ion-card>
+  <ion-card-header>
+    <ion-card-title>Registro de Certificaciones</ion-card-title>
+  </ion-card-header>
+  <ion-card-content>
+    <ion-item>
+      <ion-input label="Nombre del Certificado" labelPlacement="stacked" [(ngModel)]="nombreCertificado" placeholder="Ej: Angular Avanzado"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Fecha de Obtención" labelPlacement="stacked" type="date" [(ngModel)]="fechaObtencion"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-checkbox [(ngModel)]="tieneVencimiento">¿Este certificado vence?</ion-checkbox>
+    </ion-item>
+
+    <ion-item *ngIf="tieneVencimiento">
+      <ion-input label="Fecha de Vencimiento" labelPlacement="stacked" type="date" [(ngModel)]="fechaVencimiento"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="ion-margin-top" (click)="guardarCertificado()">Guardar Certificación</ion-button>
+  </ion-card-content>
+</ion-card>
