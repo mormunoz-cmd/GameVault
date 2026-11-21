@@ -4,8 +4,8 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true" class="ion-padding">
-  <div class="ion-text-center ion-margin-vertical">
+<ion-content [fullscreen]="true">
+  <div class="ion-text-center login-title">
     <h2>¡Bienvenido!</h2>
   </div>
 
@@ -14,6 +14,7 @@
       label="Usuario"
       labelPlacement="stacked"
       placeholder="Ingresa tu usuario"
+      maxlength="8"
       [(ngModel)]="usuario"
     ></ion-input>
   </ion-item>
@@ -30,11 +31,15 @@
     ></ion-input>
   </ion-item>
 
-  <div class="ion-margin-top">
+  <div class="ion-padding-horizontal">
     <ion-button expand="block" (click)="validarLogin()">Ingresar</ion-button>
-  </div>
 
-  <div class="ion-text-center ion-margin-top">
-    <a href="#">Crea tu cuenta gratis</a>
+    <ion-button expand="block" fill="outline" (click)="registrarUsuario()">
+      Registrarse
+    </ion-button>
+
+    <div class="ion-text-center ion-margin-top">
+      <a href="#" (click)="registrarUsuario(); $event.preventDefault()">Crea tu cuenta gratis</a>
+    </div>
   </div>
 </ion-content>

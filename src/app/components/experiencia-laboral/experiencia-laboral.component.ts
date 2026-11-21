@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { AlertController } from '@ionic/angular';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-experiencia-laboral',
@@ -7,23 +6,11 @@ import { AlertController } from '@ionic/angular';
   styleUrls: ['./experiencia-laboral.component.scss'],
   standalone: false,
 })
-export class ExperienciaLaboralComponent implements OnInit {
+export class ExperienciaLaboralComponent {
   empresa: string = '';
-  anioInicio: number | null = null;
-  trabajaActualment: boolean = false;
-  anioTermino: number | null = null;
   cargo: string = '';
+  trabajaActualmente: boolean = false;
+  fechaTermino: string = '';
 
-  constructor(private alertController: AlertController) {}
-
-  ngOnInit() {}
-
-  async guardarExperiencia() {
-    const alert = await this.alertController.create({
-      header: 'Éxito',
-      message: `Experiencia en ${this.empresa} guardada correctamente.`,
-      buttons: ['Aceptar']
-    });
-    await alert.present();
-  }
+  constructor() {}
 }

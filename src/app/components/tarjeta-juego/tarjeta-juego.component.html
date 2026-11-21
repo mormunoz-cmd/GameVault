@@ -1,4 +1,4 @@
-<ion-card *ngIf="juego" (click)="onSeleccionar()">
+<ion-card *ngIf="juego">
   <ion-img
     [src]="juego.imagen || imagenFallback"
     [alt]="juego.titulo"
@@ -22,6 +22,7 @@
       fill="outline"
       color="primary"
       class="ion-margin-top"
+      (click)="onSeleccionar(); $event.stopPropagation()"
     >
       Ver Detalles
     </ion-button>

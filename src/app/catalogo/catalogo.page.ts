@@ -18,7 +18,7 @@ export class CatalogoPage implements OnInit {
       titulo: 'Honkai: Star Rail',
       plataforma: 'PC / Móvil',
       descripcion: 'RPG táctico de exploración espacial y combate por turnos.',
-      valoracion: 6.5,
+      valoracion: 4.5,
       imagen:
         'https://prod.assets.earlygamecdn.com/images/Honkai-Star-Rail-Main-Banner.jpeg?transform=article3x_webp',
     },
@@ -28,7 +28,7 @@ export class CatalogoPage implements OnInit {
       plataforma: 'PC / Móvil',
       descripcion:
         'Simulación de entrenamiento de chicas caballo con mecánicas de estrategia.',
-      valoracion: 8.0,
+      valoracion: 5.0,
       imagen:
         'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVlk4sSaN--R_aAWzNfbXpExWIxW7HNtMHTW_3U9BCt8lf7TfJH0EHMzzL&s=10',
     },
@@ -38,7 +38,7 @@ export class CatalogoPage implements OnInit {
       plataforma: 'Switch / PC / Móvil',
       descripcion:
         'Juego de cartas coleccionables con variados métodos de invocación y estrategias.',
-      valoracion: 7.0,
+      valoracion: 4.0,
       imagen:
         'https://static.wikia.nocookie.net/yugiohenespanol/images/4/42/Yu-Gi-Oh%21_Duel_Links.jpg/revision/latest?cb=20200517123024&path-prefix=es',
     },

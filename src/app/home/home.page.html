@@ -1,17 +1,23 @@
 <ion-header>
   <ion-toolbar color="primary">
     <ion-title>GameVault - Perfil</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="light" fill="clear" (click)="cerrarSesion()">
+        Salir
+        <ion-icon slot="end" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 
   <ion-toolbar>
     <ion-segment [value]="segmentoSeleccionado" (ionChange)="segmentChanged($event)">
-      <ion-segment-button value="datos" (click)="segmentoSeleccionado = 'datos'">
+      <ion-segment-button value="datos">
         <ion-label>Mis Datos</ion-label>
       </ion-segment-button>
-      <ion-segment-button value="experiencia" (click)="segmentoSeleccionado = 'experiencia'">
+      <ion-segment-button value="experiencia">
         <ion-label>Experiencia</ion-label>
       </ion-segment-button>
-      <ion-segment-button value="certificaciones" (click)="segmentoSeleccionado = 'certificaciones'">
+      <ion-segment-button value="certificaciones">
         <ion-label>Certificaciones</ion-label>
       </ion-segment-button>
     </ion-segment>

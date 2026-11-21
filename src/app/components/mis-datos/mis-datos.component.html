@@ -1,28 +1,37 @@
-<ion-header [translucent]="true">
-  <ion-toolbar color="primary">
-    <ion-title>GameVault</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content [fullscreen]="true" class="ion-padding">
+<div>
   <div class="ion-margin-bottom">
     <p><strong>Usuario:</strong> {{ usuarioRecibido }}</p>
     <h2>Información Adicional</h2>
   </div>
 
   <ion-item class="animar-input">
-    <ion-input label="Nombre" labelPlacement="stacked" placeholder="Ingrese Nombre" 
-               [value]="nombre" (ionInput)="nombre = $any($event).target.value"></ion-input>
+    <ion-input
+      label="Nombre"
+      labelPlacement="stacked"
+      placeholder="Ingrese Nombre"
+      [value]="nombre"
+      (ionInput)="nombre = $any($event).target.value"
+    ></ion-input>
   </ion-item>
 
   <ion-item class="animar-input">
-    <ion-input label="Apellido" labelPlacement="stacked" placeholder="Ingrese Apellido" 
-               [value]="apellido" (ionInput)="apellido = $any($event).target.value"></ion-input>
+    <ion-input
+      label="Apellido"
+      labelPlacement="stacked"
+      placeholder="Ingrese Apellido"
+      [value]="apellido"
+      (ionInput)="apellido = $any($event).target.value"
+    ></ion-input>
   </ion-item>
 
   <ion-item>
-    <ion-select label="Nivel Educación" labelPlacement="stacked" placeholder="Seleccione Nivel" 
-                [value]="nivelEducacion" (ionChange)="nivelEducacion = $event.detail.value">
+    <ion-select
+      label="Nivel Educación"
+      labelPlacement="stacked"
+      placeholder="Seleccione Nivel"
+      [value]="nivelEducacion"
+      (ionChange)="nivelEducacion = $event.detail.value"
+    >
       <ion-select-option value="basica Incompleta">Básica Incompleta</ion-select-option>
       <ion-select-option value="basica Completa">Básica Completa</ion-select-option>
       <ion-select-option value="media Incompleta">Media Incompleta</ion-select-option>
@@ -33,8 +42,13 @@
   </ion-item>
 
   <ion-item>
-    <ion-input type="date" label="Fecha Nacimiento" labelPlacement="stacked" 
-               [value]="fechaNacimiento" (ionInput)="fechaNacimiento = $any($event).target.value"></ion-input>
+    <ion-input
+      type="date"
+      label="Fecha Nacimiento"
+      labelPlacement="stacked"
+      [value]="fechaNacimiento"
+      (ionInput)="fechaNacimiento = $any($event).target.value"
+    ></ion-input>
   </ion-item>
 
   <ion-row class="ion-margin-top">
@@ -55,4 +69,4 @@
   <div class="ion-text-center ion-margin-top">
     <p>App desarrollada por Morgan</p>
   </div>
-</ion-content>
+</div>

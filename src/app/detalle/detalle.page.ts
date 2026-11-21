@@ -1,6 +1,15 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
+export interface Juego {
+  id: number;
+  titulo: string;
+  plataforma: string;
+  descripcion: string;
+  valoracion: number;
+  imagen: string;
+}
+
 @Component({
   selector: 'app-detalle',
   templateUrl: './detalle.page.html',
@@ -8,26 +17,17 @@ import { Router } from '@angular/router';
   standalone: false,
 })
 export class DetallePage implements OnInit {
-  juego: any;
+  juego: Juego | null = null;
 
-  constructor(private router: Router) {
-    const navigation = this.router.getCurrentNavigation();
-    if (navigation?.extras.state) {
-      this.juego = navigation.extras.state['juegoSeleccionado'];
-    }
-  }
+  constructor(private router: Router) {}
 
   ngOnInit() {
-    if (!this.juego) {
-      this.juego = {
-        titulo: 'Juego no seleccionado',
-        plataforma: 'Desconocida',
-        descripcion: 'No se recibieron los datos del juego.'
-      };
-    }
+    const state =
+      this.router.getCurrentNavigation()?.extras?.state ?? history.state;
+    this.juego = state?.['juegoSeleccionado'] ?? null;
   }
 
-  volverAlPerfil() {
-    this.router.navigate(['/home']);
+  volverAlCatalogo() {
+    this.router.navigate(['/catalogo']);
   }
 }

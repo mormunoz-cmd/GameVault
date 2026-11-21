@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { DbTask } from '../services/db-task';
 
 @Component({
   selector: 'app-home',
@@ -14,10 +15,11 @@ export class HomePage implements OnInit {
 
   constructor(
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private dbTask: DbTask
   ) {}
 
-  ngOnInit() {
+  async ngOnInit() {
     const stateUser =
       this.router.getCurrentNavigation()?.extras?.state?.['user'] ??
       window.history.state?.user;
@@ -30,6 +32,12 @@ export class HomePage implements OnInit {
       this.usuario = limpio;
     } else if (usuarioGuardado) {
       this.usuario = usuarioGuardado;
+    } else {
+      const sesionActiva = await this.dbTask.getActiveSession();
+      if (sesionActiva?.user_name) {
+        this.authService.iniciarSesion(sesionActiva.user_name);
+        this.usuario = sesionActiva.user_name;
+      }
     }
   }
 
@@ -39,8 +47,9 @@ export class HomePage implements OnInit {
     }
   }
 
-  cerrarSesion() {
+  async cerrarSesion() {
     this.authService.cerrarSesion();
-    this.router.navigate(['/login']);
+    await this.dbTask.logoutSession();
+    await this.router.navigate(['/login'], { replaceUrl: true });
   }
 }

@@ -5,23 +5,30 @@ import { AnimationController } from '@ionic/angular';
   providedIn: 'root',
 })
 export class AnimationService {
+  private animandoEntrada = false;
+
   constructor(private animationCtrl: AnimationController) {}
 
   async animarEntradaEscalonada(elementos: HTMLElement[]): Promise<void> {
-    if (!elementos || elementos.length === 0) return;
+    if (!elementos || elementos.length === 0 || this.animandoEntrada) return;
 
-    const animaciones = elementos.map((el, index) =>
-      this.animationCtrl
-        .create()
-        .addElement(el)
-        .duration(380)
-        .delay(index * 90)
-        .easing('cubic-bezier(0.22, 1, 0.36, 1)')
-        .fromTo('opacity', '0', '1')
-        .fromTo('transform', 'translateY(18px)', 'translateY(0px)')
-    );
+    this.animandoEntrada = true;
+    try {
+      const animaciones = elementos.map((el, index) =>
+        this.animationCtrl
+          .create()
+          .addElement(el)
+          .duration(360)
+          .delay(index * 80)
+          .easing('cubic-bezier(0.22, 1, 0.36, 1)')
+          .fromTo('opacity', '0.2', '1')
+          .fromTo('transform', 'translateY(14px)', 'translateY(0px)')
+      );
 
-    await Promise.all(animaciones.map((anim) => anim.play()));
+      await Promise.all(animaciones.map((anim) => anim.play()));
+    } finally {
+      this.animandoEntrada = false;
+    }
   }
 
   async animarPulsacion(elemento: HTMLElement): Promise<void> {
