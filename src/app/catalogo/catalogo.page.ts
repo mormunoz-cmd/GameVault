@@ -1,6 +1,7 @@
 import { Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { Router, NavigationExtras } from '@angular/router';
 import { AnimationService } from '../services/animation.service';
+import { ApiRestService, PostItem } from '../services/api-rest';
 
 @Component({
   selector: 'app-catalogo',
@@ -44,12 +45,21 @@ export class CatalogoPage implements OnInit {
     },
   ];
 
+  posts: PostItem[] = [];
+  nuevoTitulo = '';
+  nuevoCuerpo = '';
+  errorApi = '';
+  cargandoApi = false;
+
   constructor(
     private router: Router,
-    private animationService: AnimationService
+    private animationService: AnimationService,
+    private apiRest: ApiRestService
   ) {}
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.cargarPosts();
+  }
 
   ionViewDidEnter() {
     const elementos = this.tarjetas.map((ref) => ref.nativeElement);
@@ -61,5 +71,61 @@ export class CatalogoPage implements OnInit {
       state: { juegoSeleccionado: juego },
     };
     this.router.navigate(['/detalle'], navigationExtras);
+  }
+
+  cargarPosts(): void {
+    this.cargandoApi = true;
+    this.errorApi = '';
+
+    this.apiRest.getPosts().subscribe({
+      next: (data) => {
+        this.posts = data;
+        this.cargandoApi = false;
+      },
+      error: (err) => {
+        this.errorApi = err.message || 'No se pudieron cargar los datos de la API.';
+        this.cargandoApi = false;
+      },
+    });
+  }
+
+  agregarPost(): void {
+    const titulo = this.nuevoTitulo.trim();
+    const body = this.nuevoCuerpo.trim();
+
+    if (!titulo || !body) {
+      this.errorApi = 'Completa el título y el contenido antes de guardar.';
+      return;
+    }
+
+    this.errorApi = '';
+
+    this.apiRest.createPost({ title: titulo, body }).subscribe({
+      next: (creado) => {
+        this.posts = [...this.posts, creado];
+        this.nuevoTitulo = '';
+        this.nuevoCuerpo = '';
+      },
+      error: (err) => {
+        this.errorApi = err.message || 'No se pudo crear el registro en la API.';
+      },
+    });
+  }
+
+  eliminarPost(id?: string | number): void {
+    if (id === undefined || id === null) {
+      return;
+    }
+
+    this.errorApi = '';
+
+    this.apiRest.deletePost(id).subscribe({
+      next: () => {
+        this.posts = this.posts.filter((p) => p.id !== id);
+      },
+      error: (err) => {
+        this.errorApi = err.message || 'No se pudo eliminar el registro.';
+      },
+    });
   }
 }

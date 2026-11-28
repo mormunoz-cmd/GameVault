@@ -20,6 +20,9 @@
       <ion-segment-button value="certificaciones">
         <ion-label>Certificaciones</ion-label>
       </ion-segment-button>
+      <ion-segment-button value="ubicacion">
+        <ion-label>Ubicación</ion-label>
+      </ion-segment-button>
     </ion-segment>
   </ion-toolbar>
 </ion-header>
@@ -35,5 +38,75 @@
 
   <div *ngIf="segmentoSeleccionado === 'certificaciones'">
     <app-certificaciones></app-certificaciones>
+  </div>
+
+  <div *ngIf="segmentoSeleccionado === 'ubicacion'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Mi Ubicación Gamer (GPS)</ion-card-title>
+        <ion-card-subtitle>Geolocalización y mapa en tiempo real</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-button
+          expand="block"
+          (click)="obtenerUbicacion()"
+          [disabled]="cargandoUbicacion"
+        >
+          <ion-icon slot="start" name="locate-outline"></ion-icon>
+          {{ cargandoUbicacion ? 'Obteniendo ubicación...' : 'Obtener Ubicación Actual' }}
+        </ion-button>
+
+        <ion-spinner *ngIf="cargandoUbicacion" class="ion-margin-top"></ion-spinner>
+
+        <ion-text color="danger" *ngIf="errorUbicacion">
+          <p class="ion-margin-top">{{ errorUbicacion }}</p>
+        </ion-text>
+
+        <div *ngIf="latitud !== null && longitud !== null" class="ion-margin-top">
+          <ion-list>
+            <ion-item>
+              <ion-label>
+                <h3>Latitud</h3>
+                <p>{{ latitud }}</p>
+              </ion-label>
+            </ion-item>
+            <ion-item>
+              <ion-label>
+                <h3>Longitud</h3>
+                <p>{{ longitud }}</p>
+              </ion-label>
+            </ion-item>
+            <ion-item *ngIf="precision !== null">
+              <ion-label>
+                <h3>Precisión aproximada</h3>
+                <p>{{ precision }} metros</p>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+
+          <div *ngIf="mapaUrl" class="ion-margin-top">
+            <iframe
+              [src]="mapaUrl"
+              width="100%"
+              height="260"
+              style="border: 1px solid #ccc; border-radius: 8px;"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <ion-button
+            *ngIf="googleMapsUrl"
+            expand="block"
+            fill="outline"
+            class="ion-margin-top"
+            [href]="googleMapsUrl"
+            target="_blank"
+          >
+            Abrir en Google Maps
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
   </div>
 </ion-content>

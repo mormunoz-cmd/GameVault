@@ -10,12 +10,64 @@
 <ion-content [fullscreen]="true" class="ion-padding">
   <ion-card class="ion-text-center">
     <ion-card-header>
+      <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+        <ion-avatar style="width: 110px; height: 110px; border: 2px solid var(--ion-color-primary);">
+          <img
+            *ngIf="fotoPerfil; else avatarPorDefecto"
+            [src]="fotoPerfil"
+            alt="Foto de perfil"
+            style="object-fit: cover; width: 100%; height: 100%;"
+          />
+          <ng-template #avatarPorDefecto>
+            <img
+              src="https://ionicframework.com/docs/img/demos/avatar.svg"
+              alt="Avatar por defecto"
+              style="object-fit: cover; width: 100%; height: 100%;"
+            />
+          </ng-template>
+        </ion-avatar>
+      </div>
+
       <ion-card-title>{{ usuario.username }}</ion-card-title>
       <ion-card-subtitle>{{ usuario.rol }}</ion-card-subtitle>
     </ion-card-header>
 
     <ion-card-content>
-      <ion-list lines="full">
+      <ion-button
+        expand="block"
+        (click)="tomarFoto(CameraSource.Camera)"
+        [disabled]="cargandoFoto"
+      >
+        <ion-icon slot="start" name="camera-outline"></ion-icon>
+        {{ cargandoFoto ? 'Abriendo cámara...' : 'Tomar Foto' }}
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        class="ion-margin-top"
+        (click)="tomarFoto(CameraSource.Photos)"
+        [disabled]="cargandoFoto"
+      >
+        <ion-icon slot="start" name="images-outline"></ion-icon>
+        Elegir de Galería
+      </ion-button>
+
+      <ion-button
+        *ngIf="fotoPerfil"
+        expand="block"
+        fill="clear"
+        color="medium"
+        (click)="quitarFoto()"
+      >
+        Quitar foto
+      </ion-button>
+
+      <ion-text color="danger" *ngIf="errorCamara">
+        <p class="ion-margin-top">{{ errorCamara }}</p>
+      </ion-text>
+
+      <ion-list lines="full" class="ion-margin-top">
         <ion-item>
           <ion-label>Juegos en Bóveda</ion-label>
           <ion-badge slot="end" color="primary">{{ usuario.juegosGuardados }}</ion-badge>
@@ -26,7 +78,12 @@
         </ion-item>
       </ion-list>
 
-      <ion-button expand="block" color="danger" class="ion-margin-top" routerLink="/login">
+      <ion-button
+        expand="block"
+        color="danger"
+        class="ion-margin-top"
+        (click)="cerrarSesion()"
+      >
         Cerrar Sesión
       </ion-button>
     </ion-card-content>

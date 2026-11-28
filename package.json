@@ -20,6 +20,8 @@
     "@angular/platform-browser": "22.2.3",
     "@angular/platform-browser-dynamic": "22.2.3",
     "@angular/router": "22.2.3",
+    "@capacitor/camera": "^8.2.7",
+    "@capacitor/geolocation": "^8.2.6",
     "@ionic/angular": "^9.0.12",
     "ionicons": "^8.1.0",
     "rxjs": "~7.8.0",

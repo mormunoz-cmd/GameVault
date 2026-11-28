@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { Geolocation } from '@capacitor/geolocation';
 import { AuthService } from '../services/auth.service';
 import { DbTask } from '../services/db-task';
 
@@ -13,10 +15,19 @@ export class HomePage implements OnInit {
   segmentoSeleccionado: string = 'datos';
   usuario: string = '';
 
+  latitud: number | null = null;
+  longitud: number | null = null;
+  precision: number | null = null;
+  mapaUrl: SafeResourceUrl | null = null;
+  googleMapsUrl: string = '';
+  cargandoUbicacion: boolean = false;
+  errorUbicacion: string = '';
+
   constructor(
     private router: Router,
     private authService: AuthService,
-    private dbTask: DbTask
+    private dbTask: DbTask,
+    private sanitizer: DomSanitizer
   ) {}
 
   async ngOnInit() {
@@ -44,6 +55,40 @@ export class HomePage implements OnInit {
   segmentChanged(event: any) {
     if (event?.detail?.value) {
       this.segmentoSeleccionado = event.detail.value;
+    }
+  }
+
+  async obtenerUbicacion() {
+    this.cargandoUbicacion = true;
+    this.errorUbicacion = '';
+
+    try {
+      try {
+        await Geolocation.requestPermissions();
+      } catch {
+        // En navegador web requestPermissions() puede no estar implementado; getCurrentPosition solicita permiso directo.
+      }
+
+      const posicion = await Geolocation.getCurrentPosition({
+        enableHighAccuracy: true,
+        timeout: 10000,
+      });
+
+      this.latitud = posicion.coords.latitude;
+      this.longitud = posicion.coords.longitude;
+      this.precision = Math.round(posicion.coords.accuracy);
+
+      const delta = 0.008;
+      const bbox = `${this.longitud - delta}%2C${this.latitud - delta}%2C${this.longitud + delta}%2C${this.latitud + delta}`;
+      const embedUrl = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${this.latitud}%2C${this.longitud}`;
+
+      this.mapaUrl = this.sanitizer.bypassSecurityTrustResourceUrl(embedUrl);
+      this.googleMapsUrl = `https://www.google.com/maps?q=${this.latitud},${this.longitud}`;
+    } catch (err: any) {
+      this.errorUbicacion =
+        err?.message || 'No se pudo obtener la ubicación. Revisa los permisos del navegador o dispositivo.';
+    } finally {
+      this.cargandoUbicacion = false;
     }
   }
 

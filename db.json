@@ -1,0 +1,9 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "title": "Guía de inicio rápido en GameVault",
+      "body": "Probando consumo de API REST con json-server."
+    }
+  ]
+}
