@@ -19,6 +19,7 @@ export interface PostItem {
 })
 export class ApiRestService {
   private apiUrl = 'http://localhost:3000';
+  private readonly cacheKey = 'gamevault_posts_cache';
 
   private httpOptions = {
     headers: new HttpHeaders({
@@ -32,8 +33,27 @@ export class ApiRestService {
     const mensaje =
       error.error instanceof ErrorEvent
         ? `Error de cliente: ${error.error.message}`
-        : `Error del servidor (${error.status}): ${error.message}`;
+        : `Error del servidor (${error.status || 'sin conexión'}): ${error.message}`;
     return throwError(() => new Error(mensaje));
+  }
+
+  guardarPostsEnCache(posts: PostItem[]): void {
+    try {
+      localStorage.setItem(this.cacheKey, JSON.stringify(posts));
+    } catch {
+      
+    }
+  }
+
+  obtenerPostsDesdeCache(): PostItem[] {
+    try {
+      const raw = localStorage.getItem(this.cacheKey);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
   }
 
   getPosts(): Observable<PostItem[]> {

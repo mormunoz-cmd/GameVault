@@ -50,6 +50,7 @@ export class CatalogoPage implements OnInit {
   nuevoCuerpo = '';
   errorApi = '';
   cargandoApi = false;
+  usandoRespaldoLocal = false;
 
   constructor(
     private router: Router,
@@ -76,15 +77,25 @@ export class CatalogoPage implements OnInit {
   cargarPosts(): void {
     this.cargandoApi = true;
     this.errorApi = '';
+    this.usandoRespaldoLocal = false;
 
     this.apiRest.getPosts().subscribe({
       next: (data) => {
         this.posts = data;
+        this.apiRest.guardarPostsEnCache(data);
         this.cargandoApi = false;
       },
       error: (err) => {
-        this.errorApi = err.message || 'No se pudieron cargar los datos de la API.';
+        const respaldo = this.apiRest.obtenerPostsDesdeCache();
         this.cargandoApi = false;
+
+        if (respaldo.length > 0) {
+          this.posts = respaldo;
+          this.usandoRespaldoLocal = true;
+          this.errorApi = `API no disponible (${err.message}). Mostrando datos guardados en persistencia local.`;
+        } else {
+          this.errorApi = err.message || 'No se pudieron cargar los datos de la API.';
+        }
       },
     });
   }
@@ -103,6 +114,7 @@ export class CatalogoPage implements OnInit {
     this.apiRest.createPost({ title: titulo, body }).subscribe({
       next: (creado) => {
         this.posts = [...this.posts, creado];
+        this.apiRest.guardarPostsEnCache(this.posts);
         this.nuevoTitulo = '';
         this.nuevoCuerpo = '';
       },
@@ -122,6 +134,7 @@ export class CatalogoPage implements OnInit {
     this.apiRest.deletePost(id).subscribe({
       next: () => {
         this.posts = this.posts.filter((p) => p.id !== id);
+        this.apiRest.guardarPostsEnCache(this.posts);
       },
       error: (err) => {
         this.errorApi = err.message || 'No se pudo eliminar el registro.';

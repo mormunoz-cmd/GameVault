@@ -10,5 +10,11 @@
   ],
   "include": [
     "src/**/*.d.ts"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts",
+    "capacitor.config.ts",
+    "android/**",
+    "node_modules"
   ]
 }

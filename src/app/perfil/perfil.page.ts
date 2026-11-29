@@ -21,6 +21,7 @@ export class PerfilPage implements OnInit {
   fotoPerfil: string | null = null;
   cargandoFoto = false;
   errorCamara = '';
+  readonly CameraSource = CameraSource;
 
   constructor(
     private authService: AuthService,
