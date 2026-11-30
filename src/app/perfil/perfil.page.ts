@@ -4,6 +4,9 @@ import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { AuthService } from '../services/auth.service';
 import { DbTask } from '../services/db-task';
 
+const AVATAR_STORAGE_KEY = 'gamevault_avatar_perfil';
+const AVATAR_DEFECTO = 'assets/miss-pearl.png';
+
 @Component({
   selector: 'app-perfil',
   templateUrl: './perfil.page.html',
@@ -18,7 +21,7 @@ export class PerfilPage implements OnInit {
     estado: 'Activo',
   };
 
-  fotoPerfil: string | null = null;
+  fotoPerfil: string = localStorage.getItem(AVATAR_STORAGE_KEY) || AVATAR_DEFECTO;
   cargandoFoto = false;
   errorCamara = '';
   readonly CameraSource = CameraSource;
@@ -50,7 +53,10 @@ export class PerfilPage implements OnInit {
         source: origen,
       });
 
-      this.fotoPerfil = imagen.dataUrl ?? null;
+      if (imagen.dataUrl) {
+        this.fotoPerfil = imagen.dataUrl;
+        localStorage.setItem(AVATAR_STORAGE_KEY, imagen.dataUrl);
+      }
     } catch (err: any) {
       const mensaje = err?.message || '';
       if (!mensaje.toLowerCase().includes('cancel')) {
@@ -62,8 +68,9 @@ export class PerfilPage implements OnInit {
     }
   }
 
-  quitarFoto() {
-    this.fotoPerfil = null;
+  restaurarAvatarDefecto() {
+    this.fotoPerfil = AVATAR_DEFECTO;
+    localStorage.removeItem(AVATAR_STORAGE_KEY);
     this.errorCamara = '';
   }
 

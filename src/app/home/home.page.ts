@@ -66,12 +66,13 @@ export class HomePage implements OnInit {
       try {
         await Geolocation.requestPermissions();
       } catch {
-        // En navegador web requestPermissions() puede no estar implementado; getCurrentPosition solicita permiso directo.
+        // En web requestPermissions() puede no aplicar; getCurrentPosition solicita permiso directo.
       }
 
       const posicion = await Geolocation.getCurrentPosition({
-        enableHighAccuracy: true,
-        timeout: 10000,
+        enableHighAccuracy: false,
+        timeout: 15000,
+        maximumAge: 60000,
       });
 
       this.latitud = posicion.coords.latitude;
@@ -86,7 +87,8 @@ export class HomePage implements OnInit {
       this.googleMapsUrl = `https://www.google.com/maps?q=${this.latitud},${this.longitud}`;
     } catch (err: any) {
       this.errorUbicacion =
-        err?.message || 'No se pudo obtener la ubicación. Revisa los permisos del navegador o dispositivo.';
+        err?.message ||
+        'No se pudo obtener la ubicación. Activa la ubicación en Windows/Chrome y permite el acceso.';
     } finally {
       this.cargandoUbicacion = false;
     }

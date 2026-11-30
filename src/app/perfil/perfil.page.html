@@ -13,18 +13,11 @@
       <div style="display: flex; justify-content: center; margin-bottom: 12px;">
         <ion-avatar style="width: 110px; height: 110px; border: 2px solid var(--ion-color-primary);">
           <img
-            *ngIf="fotoPerfil; else avatarPorDefecto"
             [src]="fotoPerfil"
+            (error)="fotoPerfil = 'assets/miss-pearl.png'"
             alt="Foto de perfil"
             style="object-fit: cover; width: 100%; height: 100%;"
           />
-          <ng-template #avatarPorDefecto>
-            <img
-              src="https://ionicframework.com/docs/img/demos/avatar.svg"
-              alt="Avatar por defecto"
-              style="object-fit: cover; width: 100%; height: 100%;"
-            />
-          </ng-template>
         </ion-avatar>
       </div>
 
@@ -54,13 +47,13 @@
       </ion-button>
 
       <ion-button
-        *ngIf="fotoPerfil"
+        *ngIf="fotoPerfil !== 'assets/miss-pearl.png'"
         expand="block"
         fill="clear"
         color="medium"
-        (click)="quitarFoto()"
+        (click)="restaurarAvatarDefecto()"
       >
-        Quitar foto
+        Restaurar avatar por defecto
       </ion-button>
 
       <ion-text color="danger" *ngIf="errorCamara">

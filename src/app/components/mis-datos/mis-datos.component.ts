@@ -9,6 +9,7 @@ import { AlertController } from '@ionic/angular';
 })
 export class MisDatosComponent implements OnInit {
   usuarioRecibido: string = '';
+  avatarUrl: string = localStorage.getItem('gamevault_avatar_perfil') || 'assets/miss-pearl.png';
   nombre: string = '';
   apellido: string = '';
   nivelEducacion: string = '';
@@ -17,8 +18,8 @@ export class MisDatosComponent implements OnInit {
   constructor(private alertController: AlertController) {}
 
   ngOnInit() {
-    // Recuperamos el nombre del usuario logueado desde el localStorage
     this.usuarioRecibido = localStorage.getItem('usuarioLogueado') || 'Usuario';
+    this.avatarUrl = localStorage.getItem('gamevault_avatar_perfil') || 'assets/miss-pearl.png';
   }
 
   limpiarCampos() {
@@ -35,4 +36,5 @@ export class MisDatosComponent implements OnInit {
       buttons: ['Aceptar']
     });
     await alert.present();
-  }}
+  }
+}
