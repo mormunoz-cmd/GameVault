@@ -1,5 +1,6 @@
 import { Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { Router, NavigationExtras } from '@angular/router';
+import { finalize } from 'rxjs';
 import { AnimationService } from '../services/animation.service';
 import { ApiRestService, PostItem } from '../services/api-rest';
 
@@ -79,25 +80,26 @@ export class CatalogoPage implements OnInit {
     this.errorApi = '';
     this.usandoRespaldoLocal = false;
 
-    this.apiRest.getPosts().subscribe({
-      next: (data) => {
-        this.posts = data;
-        this.apiRest.guardarPostsEnCache(data);
-        this.cargandoApi = false;
-      },
-      error: (err) => {
-        const respaldo = this.apiRest.obtenerPostsDesdeCache();
-        this.cargandoApi = false;
+    this.apiRest
+      .getPosts()
+      .pipe(finalize(() => (this.cargandoApi = false)))
+      .subscribe({
+        next: (data) => {
+          this.posts = data;
+          this.apiRest.guardarPostsEnCache(data);
+        },
+        error: (err) => {
+          const respaldo = this.apiRest.obtenerPostsDesdeCache();
 
-        if (respaldo.length > 0) {
-          this.posts = respaldo;
-          this.usandoRespaldoLocal = true;
-          this.errorApi = `API no disponible (${err.message}). Mostrando datos guardados en persistencia local.`;
-        } else {
-          this.errorApi = err.message || 'No se pudieron cargar los datos de la API.';
-        }
-      },
-    });
+          if (respaldo.length > 0) {
+            this.posts = respaldo;
+            this.usandoRespaldoLocal = true;
+            this.errorApi = `API no disponible (${err.message}). Mostrando datos guardados en persistencia local.`;
+          } else {
+            this.errorApi = err.message || 'No se pudieron cargar los datos de la API.';
+          }
+        },
+      });
   }
 
   agregarPost(): void {
@@ -110,18 +112,22 @@ export class CatalogoPage implements OnInit {
     }
 
     this.errorApi = '';
+    this.cargandoApi = true;
 
-    this.apiRest.createPost({ title: titulo, body }).subscribe({
-      next: (creado) => {
-        this.posts = [...this.posts, creado];
-        this.apiRest.guardarPostsEnCache(this.posts);
-        this.nuevoTitulo = '';
-        this.nuevoCuerpo = '';
-      },
-      error: (err) => {
-        this.errorApi = err.message || 'No se pudo crear el registro en la API.';
-      },
-    });
+    this.apiRest
+      .createPost({ title: titulo, body })
+      .pipe(finalize(() => (this.cargandoApi = false)))
+      .subscribe({
+        next: (creado) => {
+          this.posts = [...this.posts, creado];
+          this.apiRest.guardarPostsEnCache(this.posts);
+          this.nuevoTitulo = '';
+          this.nuevoCuerpo = '';
+        },
+        error: (err) => {
+          this.errorApi = err.message || 'No se pudo crear el registro en la API.';
+        },
+      });
   }
 
   eliminarPost(id?: string | number): void {
@@ -130,15 +136,19 @@ export class CatalogoPage implements OnInit {
     }
 
     this.errorApi = '';
+    this.cargandoApi = true;
 
-    this.apiRest.deletePost(id).subscribe({
-      next: () => {
-        this.posts = this.posts.filter((p) => p.id !== id);
-        this.apiRest.guardarPostsEnCache(this.posts);
-      },
-      error: (err) => {
-        this.errorApi = err.message || 'No se pudo eliminar el registro.';
-      },
-    });
+    this.apiRest
+      .deletePost(id)
+      .pipe(finalize(() => (this.cargandoApi = false)))
+      .subscribe({
+        next: () => {
+          this.posts = this.posts.filter((p) => p.id !== id);
+          this.apiRest.guardarPostsEnCache(this.posts);
+        },
+        error: (err) => {
+          this.errorApi = err.message || 'No se pudo eliminar el registro.';
+        },
+      });
   }
 }

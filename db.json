@@ -1,9 +1,15 @@
 {
   "posts": [
     {
-      "id": "1",
-      "title": "Guía de inicio rápido en GameVault",
-      "body": "Probando consumo de API REST con json-server."
+      "title": "Mision: A Foxian Tale Of The Hunted Completada",
+      "body": "Completada misión actual y guardada nota de recompensas pendientes para el fin de semana.",
+      "id": "TWnbYP79zyQ"
+    },
+    {
+      "title": "mision de compañero: rarely affectionate Iniciada",
+      "body": "mision de compañero dedicada a Clara en progreso",
+      "id": "tpF3fSIJVLo"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
