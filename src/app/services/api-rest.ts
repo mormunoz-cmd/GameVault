@@ -6,6 +6,8 @@ import {
 } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { retry, catchError } from 'rxjs/operators';
+import { environment } from '../../environments/environment';
+
 
 export interface PostItem {
   id?: string | number;
@@ -18,7 +20,7 @@ export interface PostItem {
   providedIn: 'root',
 })
 export class ApiRestService {
-  private apiUrl = 'http://localhost:3000';
+ private readonly apiUrl = environment.apiUrl;
   private readonly cacheKey = 'gamevault_posts_cache';
 
   private httpOptions = {

@@ -1,5 +1,5 @@
 export interface SesionData {
   user_name: string;
-  password: number;
+  password: string|number;
   active: number; 
 }

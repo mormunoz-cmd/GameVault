@@ -74,9 +74,9 @@ export class LoginPage implements OnInit {
     const { usuarioLimpio, passwordLimpia } = datos;
     await this.dbTask.initDatabase();
 
-    const usuarioRegistrado = await this.dbTask.validateUser(
+    const usuarioRegistrado = await this.authService.autenticarConDb(
       usuarioLimpio,
-      Number(passwordLimpia)
+      passwordLimpia
     );
 
     if (!usuarioRegistrado) {
@@ -87,12 +87,11 @@ export class LoginPage implements OnInit {
       return;
     }
 
-    this.authService.iniciarSesion(usuarioRegistrado.user_name);
     this.usuario = usuarioLimpio;
-    this.password = passwordLimpia;
+    this.password = '';
 
     const navigationExtras: NavigationExtras = {
-      state: { user: usuarioLimpio },
+      state: { user: usuarioRegistrado.user_name },
       replaceUrl: true,
     };
 
@@ -108,12 +107,15 @@ export class LoginPage implements OnInit {
     const { usuarioLimpio, passwordLimpia } = datos;
     await this.dbTask.initDatabase();
 
-    await this.authService.registrarEnDb(usuarioLimpio, Number(passwordLimpia));
+    const sesionCreada = await this.authService.registrarEnDb(
+      usuarioLimpio,
+      passwordLimpia
+    );
     this.usuario = usuarioLimpio;
-    this.password = passwordLimpia;
+    this.password = '';
 
     const navigationExtras: NavigationExtras = {
-      state: { user: usuarioLimpio },
+      state: { user: sesionCreada.user_name },
       replaceUrl: true,
     };
 

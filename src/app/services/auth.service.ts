@@ -10,6 +10,15 @@ export class AuthService {
 
   constructor(private dbTask: DbTask) {}
 
+  async hashCredencial(valor: string | number): Promise<string> {
+    const texto = String(valor ?? '');
+    const encoder = new TextEncoder();
+    const data = encoder.encode(texto);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
   iniciarSesion(usuario: string): void {
     const limpio = (usuario ?? '').trim();
     if (limpio) {
@@ -19,7 +28,8 @@ export class AuthService {
   }
 
   async autenticarConDb(usuario: string, password: number | string): Promise<SesionData | null> {
-    const sesion = await this.dbTask.validateUser(usuario, password);
+    const passwordHash = await this.hashCredencial(password);
+    const sesion = await this.dbTask.validateUser(usuario, passwordHash);
     if (sesion) {
       this.iniciarSesion(sesion.user_name);
     }
@@ -27,7 +37,8 @@ export class AuthService {
   }
 
   async registrarEnDb(usuario: string, password: number | string): Promise<SesionData> {
-    const sesion = await this.dbTask.registerSession(usuario, password);
+    const passwordHash = await this.hashCredencial(password);
+    const sesion = await this.dbTask.registerSession(usuario, passwordHash);
     this.iniciarSesion(sesion.user_name);
     return sesion;
   }

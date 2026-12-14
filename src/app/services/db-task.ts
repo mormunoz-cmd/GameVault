@@ -12,7 +12,7 @@ export class DbTask {
   private readonly sqlCreateSesionData: string = `
     CREATE TABLE IF NOT EXISTS sesion_data (
       user_name TEXT(8) PRIMARY KEY NOT NULL,
-      password INTEGER NOT NULL,
+      password TEXT NOT NULL,
       active INTEGER NOT NULL
     );
   `;
@@ -27,7 +27,7 @@ export class DbTask {
     if (Array.isArray(storedList) && storedList.length > 0) {
       this.memorySessions = storedList.map((s) => ({
         user_name: String(s.user_name),
-        password: Number(s.password),
+        password: String(s.password),
         active: Number(s.active),
       }));
     }
@@ -92,7 +92,7 @@ export class DbTask {
         const row = res.rows.item(0);
         return {
           user_name: String(row.user_name),
-          password: Number(row.password),
+          password: String(row.password),
           active: Number(row.active),
         };
       }
@@ -110,7 +110,7 @@ export class DbTask {
     if (stored && Number(stored.active) === 1 && stored.user_name) {
       const normalized: SesionData = {
         user_name: String(stored.user_name),
-        password: Number(stored.password),
+        password: String(stored.password),
         active: 1,
       };
       const exists = this.memorySessions.some((s) => s.user_name === normalized.user_name);
@@ -124,18 +124,18 @@ export class DbTask {
     return null;
   }
 
-  async validateUser(userName: string, password: number | string): Promise<SesionData | null> {
+  async validateUser(userName: string, password: string | number): Promise<SesionData | null> {
     const cleanUser = userName.trim().slice(0, 8);
-    const numPassword = Number(password);
+    const cleanPassword = String(password ?? '').trim();
 
-    if (!cleanUser || Number.isNaN(numPassword)) {
+    if (!cleanUser || !cleanPassword) {
       return null;
     }
 
     if (this.db && typeof this.db.executeSql === 'function') {
       const res = await this.db.executeSql(
         'SELECT user_name, password, active FROM sesion_data WHERE user_name = ? AND password = ? LIMIT 1',
-        [cleanUser, numPassword]
+        [cleanUser, cleanPassword]
       );
 
       if (res.rows && res.rows.length > 0) {
@@ -146,10 +146,10 @@ export class DbTask {
         );
         await this.saveStorage('sesion_activa', {
           user_name: cleanUser,
-          password: numPassword,
+          password: cleanPassword,
           active: 1,
         });
-        return { user_name: cleanUser, password: numPassword, active: 1 };
+        return { user_name: cleanUser, password: cleanPassword, active: 1 };
       }
       return null;
     }
@@ -157,7 +157,7 @@ export class DbTask {
     await this.ensureMemorySessionsLoaded();
 
     const found = this.memorySessions.find(
-      (s) => s.user_name === cleanUser && Number(s.password) === numPassword
+      (s) => s.user_name === cleanUser && String(s.password) === cleanPassword
     );
     if (!found) {
       return null;
@@ -171,24 +171,24 @@ export class DbTask {
 
     const activeSession: SesionData = {
       user_name: cleanUser,
-      password: numPassword,
+      password: cleanPassword,
       active: 1,
     };
     await this.saveStorage('sesion_activa', activeSession);
     return activeSession;
   }
 
-  async registerSession(userName: string, password: number | string): Promise<SesionData> {
+  async registerSession(userName: string, password: string | number): Promise<SesionData> {
     const cleanUser = userName.trim().slice(0, 8);
-    const numPassword = Number(password);
+    const cleanPassword = String(password ?? '').trim();
 
-    if (!cleanUser || Number.isNaN(numPassword)) {
-      throw new Error('Usuario o contraseña numérica inválida.');
+    if (!cleanUser || !cleanPassword) {
+      throw new Error('Usuario o contraseña inválida.');
     }
 
     const nuevaSesion: SesionData = {
       user_name: cleanUser,
-      password: numPassword,
+      password: cleanPassword,
       active: 1,
     };
 
@@ -282,7 +282,7 @@ export class DbTask {
         const row = res.rows.item(i);
         list.push({
           user_name: String(row.user_name),
-          password: Number(row.password),
+          password: String(row.password),
           active: Number(row.active),
         });
       }
@@ -304,7 +304,7 @@ export class DbTask {
         const row = res.rows.item(0);
         return {
           user_name: String(row.user_name),
-          password: Number(row.password),
+          password: String(row.password),
           active: Number(row.active),
         };
       }
@@ -325,7 +325,7 @@ export class DbTask {
     }
     const updated: SesionData = {
       ...current,
-      password: changes.password !== undefined ? Number(changes.password) : current.password,
+      password: changes.password !== undefined ? String(changes.password) : current.password,
       active: changes.active !== undefined ? Number(changes.active) : current.active,
     };
 

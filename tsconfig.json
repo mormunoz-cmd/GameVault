@@ -32,6 +32,7 @@
   },
   "exclude": [
     "capacitor.config.ts",
-    "android/**"
+    "android/**",
+    "e2e"
   ]
 }
